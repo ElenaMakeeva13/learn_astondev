@@ -7,6 +7,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 import java.util.List;
+import io.qameta.allure.Step;
 
 public class MainPage {
 
@@ -26,6 +27,7 @@ public class MainPage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
+    @Step("Открываем главную страницу mts.ru")
     public void open() {
         driver.get("https://mts.ru");
         wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(blockTitle));
@@ -49,6 +51,7 @@ public class MainPage {
         throw new RuntimeException("Не найден контейнер блока «Самое нужное»");
     }
 
+    @Step("Проверяем, что заголовок «Самое нужное» отображается")
     public boolean isBlockTitleDisplayed() {
         for (WebElement title : driver.findElements(blockTitle)) {
             if (title.isDisplayed()) {
@@ -58,10 +61,12 @@ public class MainPage {
         return false;
     }
 
+    @Step("Получаем список иконок в блоке «Самое нужное»")
     public List<WebElement> getBlockIcons() {
         return block.findElements(By.xpath(".//img | .//*[local-name()='svg']"));
     }
 
+    @Step("Кликаем по карточке «Перейти на eSIM»")
     public void clickEsimCard() {
         List<WebElement> candidates = block.findElements(
                 By.xpath(".//*[contains(text(), 'Перейти на') or contains(text(), 'eSIM')]"));
@@ -82,6 +87,7 @@ public class MainPage {
         actions.moveToElement(target).click().build().perform();
     }
 
+    @Step("Вводим запрос в строку поиска")
     public void searchFor(String text) throws InterruptedException {
         List<WebElement> confirm = driver.findElements(geoConfirmButton);
         if (!confirm.isEmpty() && confirm.get(0).isDisplayed()) {
@@ -97,11 +103,13 @@ public class MainPage {
         Thread.sleep(3000);
     }
 
+    @Step("Проверяем, что услуга найдена в результатах")
     public boolean isServiceFound() {
         List<WebElement> results = driver.findElements(foundService);
         return !results.isEmpty() && results.get(0).isDisplayed();
     }
 
+    @Step("Ждём появления страницы eSIM")
     public boolean waitForEsimPage() {
         long end = System.currentTimeMillis() + 10000;
         while (System.currentTimeMillis() < end) {
